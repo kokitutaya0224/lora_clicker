@@ -21,7 +21,6 @@ const int PIN_AUX = 6;
 
 const byte CMD_NEXT  = 0x01;
 const byte CMD_PREV  = 0x02;
-const byte CMD_BLACK = 0x03;
 
 void setup() {
   pinMode(PIN_M0, OUTPUT);  digitalWrite(PIN_M0, LOW);
@@ -44,11 +43,6 @@ void loop() {
       break;
     case CMD_PREV:
       Keyboard.press(KEY_LEFT_ARROW);
-      delay(50);
-      Keyboard.releaseAll();
-      break;
-    case CMD_BLACK:
-      Keyboard.press('b');
       delay(50);
       Keyboard.releaseAll();
       break;

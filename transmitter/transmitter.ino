@@ -12,7 +12,6 @@
 //   E220 AUX  → GPIO21
 //   次スライドボタン → GPIO4  (もう片方はGND)
 //   前スライドボタン → GPIO5  (もう片方はGND)
-//   黒画面ボタン    → GPIO15 (もう片方はGND)
 
 HardwareSerial LoRa(2);
 
@@ -22,11 +21,9 @@ const int PIN_AUX   = 21;
 
 const int PIN_BTN_NEXT  = 4;
 const int PIN_BTN_PREV  = 5;
-const int PIN_BTN_BLACK = 15;
 
 const byte CMD_NEXT  = 0x01;
 const byte CMD_PREV  = 0x02;
-const byte CMD_BLACK = 0x03;
 
 const int DEBOUNCE_MS = 200;
 
@@ -47,7 +44,6 @@ void setup() {
 
   pinMode(PIN_BTN_NEXT,  INPUT_PULLUP);
   pinMode(PIN_BTN_PREV,  INPUT_PULLUP);
-  pinMode(PIN_BTN_BLACK, INPUT_PULLUP);
 
   // RX=16, TX=17, 9600bps
   LoRa.begin(9600, SERIAL_8N1, 16, 17);
@@ -61,10 +57,6 @@ void loop() {
   }
   if (digitalRead(PIN_BTN_PREV) == LOW) {
     sendCmd(CMD_PREV);
-    delay(DEBOUNCE_MS);
-  }
-  if (digitalRead(PIN_BTN_BLACK) == LOW) {
-    sendCmd(CMD_BLACK);
     delay(DEBOUNCE_MS);
   }
 }

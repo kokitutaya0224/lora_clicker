@@ -13,7 +13,7 @@ LoRa（922MHz）で送受信し、受信機はPCにUSBキーボードとして�
 |------|-----------|---------|
 | マイコン | ESP32 DevKitC | 600〜1,000円 |
 | LoRaモジュール | EBYTE E220-900T22D（技適取得済み） | 800〜1,500円 |
-| タクトスイッチ | 6mm角 ×3個 | 50円 |
+| タクトスイッチ | 6mm角 ×2個 | 50円 |
 | LiPoバッテリー | 3.7V 500mAh程度 | 500〜800円 |
 | 充電モジュール | TP4056（MicroUSB付き） | 100〜200円 |
 | ケース | 3Dプリントまたは小型プラケース | 任意 |
@@ -49,7 +49,6 @@ GPIO21    ←        AUX
 
 GPIO4  ─[次スライドボタン]─ GND
 GPIO5  ─[前スライドボタン]─ GND
-GPIO15 ─[黒画面ボタン   ]─ GND
 ```
 
 ### 受信機（Arduino Pro Micro 3.3V + E220）
@@ -68,19 +67,30 @@ Pin 6     ←        AUX
 
 ---
 
-## セットアップ手順
+## セットアップ手順（簡単インストール）
 
-### Step 1: LoRaモジュールの初期設定（両方に実施）
+各フォルダの `flash.sh` が、arduino-cliの導入・必要ボードコアの
+インストール・コンパイル・書き込みまで自動で行う（初回はarduino-cliの
+Homebrewインストールを聞かれる）。手動でのArduino IDE操作やコード編集は不要。
 
-1. `configure_lora/configure_lora.ino` を開く
-2. **送信機（ESP32）に書き込み** → シリアルモニタで "Done" を確認
-3. **受信機（Pro Micro）用にピン番号を書き換えて書き込み**（コメント参照）
-4. 両方に同じ設定が入ればOK
+### Step 1: LoRaモジュールの初期設定（両方に実施・最初の1回だけ）
+
+```bash
+# ESP32（送信機）をUSB接続してから:
+cd configure_lora/configure_lora_esp32 && ./flash.sh
+# シリアルモニタが開くので "Done" と表示されるのを確認したらCtrl+Cで終了
+
+# 受信機のArduino Pro Micro(3.3V版)をUSB接続してから:
+cd configure_lora/configure_lora_promicro && ./flash.sh
+# 同様に "Done" を確認
+```
 
 ### Step 2: メインスケッチの書き込み
 
-1. `transmitter/transmitter.ino` を **ESP32** に書き込む
-2. `receiver/receiver.ino` を **Arduino Pro Micro 3.3V** に書き込む
+```bash
+cd transmitter && ./flash.sh   # ESP32に書き込み
+cd receiver && ./flash.sh      # Pro Microに書き込み
+```
 
 ### Step 3: 動作確認
 
@@ -97,7 +107,6 @@ Pin 6     ←        AUX
 |--------|---------|-----------|
 | 次スライド（GPIO4） | → | Keynote / PowerPoint / Google Slides |
 | 前スライド（GPIO5） | ← | 同上 |
-| 黒画面（GPIO15） | B | Keynote / PowerPoint（黒画面切替） |
 
 ---
 
