@@ -22,6 +22,11 @@ const int PIN_AUX   = 21;
 const int PIN_BTN_NEXT  = 4;
 const int PIN_BTN_PREV  = 5;
 
+// このクリッカー"系統"のID（1〜255）。同じ会場・チャンネルで複数システムを
+// 同時運用する場合は系統ごとに異なる値にすること（受信機側のPAIR_IDと一致させる）。
+// 同じ系統の予備送信機を追加する場合はこの値を揃えるだけでよい。
+const byte PAIR_ID = 0x01;
+
 const byte CMD_NEXT  = 0x01;
 const byte CMD_PREV  = 0x02;
 
@@ -34,7 +39,8 @@ void waitReady() {
 
 void sendCmd(byte cmd) {
   waitReady();
-  LoRa.write(cmd);
+  byte payload[2] = {PAIR_ID, cmd};
+  LoRa.write(payload, sizeof(payload));
 }
 
 void setup() {

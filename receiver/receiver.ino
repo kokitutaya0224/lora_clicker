@@ -19,6 +19,9 @@ const int PIN_M0  = 4;
 const int PIN_M1  = 5;
 const int PIN_AUX = 6;
 
+// 送信機側のPAIR_IDと一致させること。別系統のクリッカーからの信号は無視する。
+const byte PAIR_ID = 0x01;
+
 const byte CMD_NEXT  = 0x01;
 const byte CMD_PREV  = 0x02;
 
@@ -33,8 +36,16 @@ void setup() {
 
 void loop() {
   if (!Serial1.available()) return;
+  byte id = Serial1.read();
 
+  unsigned long t0 = millis();
+  while (!Serial1.available()) {
+    if (millis() - t0 > 50) return; // 2バイト目が来ないパケットは破棄
+  }
   byte cmd = Serial1.read();
+
+  if (id != PAIR_ID) return; // 別系統のクリッカーからの信号は無視
+
   switch (cmd) {
     case CMD_NEXT:
       Keyboard.press(KEY_RIGHT_ARROW);
