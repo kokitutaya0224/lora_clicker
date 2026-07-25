@@ -2,14 +2,14 @@
 // マイコン: Arduino Pro Micro 3.3V/8MHz
 // LoRa: E220-900T22D (3.3V)
 //
-// 配線:
+// 配線（すべてPro Microのデジタルピン/D端子）:
 //   E220 VCC  → 3.3V
 //   E220 GND  → GND
-//   E220 TX   → Pin 0 (RX1)
-//   E220 RX   → Pin 1 (TX1)
-//   E220 M0   → Pin 4
-//   E220 M1   → Pin 5
-//   E220 AUX  → Pin 6
+//   E220 TX   → D0 (RX1)
+//   E220 RX   → D1 (TX1)
+//   E220 M0   → D4
+//   E220 M1   → D5
+//   E220 AUX  → D6
 //
 // PCのUSBポートに挿すだけでキーボードとして認識される
 

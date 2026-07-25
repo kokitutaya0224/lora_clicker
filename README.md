@@ -65,12 +65,14 @@ Pro Micro          E220-900T22D
 ---------          ------------
 3.3V      →        VCC
 GND       →        GND
-Pin 0     ←        TX  (RX1)
-Pin 1     →        RX  (TX1)
-Pin 4     →        M0
-Pin 5     →        M1
-Pin 6     ←        AUX
+D0        ←        TX  (RX1)
+D1        →        RX  (TX1)
+D4        →        M0
+D5        →        M1
+D6        ←        AUX
 ```
+
+> 上記はすべてPro Microの**デジタルピン（D端子）**。D4とD6は基板上でアナログ(A6/A7)としても使えるピンだが、本回路ではデジタルI/Oとして使用している。
 
 ---
 
